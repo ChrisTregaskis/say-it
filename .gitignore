@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Python virtual environment
+.venv/
+
+# Build outputs
+dist/
+electron/dist/
+dist-electron/
+out/
+
+# Packaged apps
+*.dmg
+*.app
+
+# Voice models (too large for git, ~230MB)
+voices/*.onnx
+voices/*.onnx.json
+
+# Old binary downloads
+bin/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temp files
+*.tmp
+*.temp
