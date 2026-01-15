@@ -168,8 +168,8 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#1a1a2e] p-6 flex flex-col">
-      <header className="mb-6">
+    <div className="h-screen bg-[#1a1a2e] p-6 flex flex-col">
+      <header className="mb-4 shrink-0">
         <h1 className="text-2xl font-bold text-white flex items-center gap-3">
           <span className="text-3xl">🔊</span>
           Say It
@@ -179,7 +179,7 @@ function App() {
         </p>
       </header>
 
-      <main className="flex-1 flex flex-col gap-4">
+      <main className="flex-1 flex flex-col gap-4 min-h-0">
         <TextArea
           ref={textAreaRef}
           value={text}
@@ -223,7 +223,7 @@ function App() {
         />
       </main>
 
-      <footer className="mt-6 text-center text-gray-500 text-xs">
+      <footer className="mt-4 shrink-0 text-center text-gray-500 text-xs">
         <p>⌘+Enter to speak • ⌘+. to stop</p>
       </footer>
     </div>

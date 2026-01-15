@@ -14,14 +14,14 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
     const isSpeaking = status === 'speaking' || status === 'paused'
 
     return (
-      <div className="relative flex-1 min-h-[200px]">
+      <div className="relative flex-1 flex flex-col min-h-0">
         <textarea
           ref={ref}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Paste your text here..."
           className={`
-            w-full h-full min-h-[200px] p-4 rounded-lg
+            w-full flex-1 p-5 rounded-lg
             bg-[#16213e] text-white placeholder-gray-500
             border-2 transition-colors resize-none
             focus:outline-none focus:ring-2 focus:ring-primary-500

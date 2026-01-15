@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, globalShortcut } from 'electron'
+import { app, BrowserWindow, ipcMain, globalShortcut, screen } from 'electron'
 import { spawn, ChildProcess } from 'child_process'
 import * as path from 'path'
 import * as fs from 'fs'
@@ -36,9 +36,11 @@ function getPiperPath(): string {
 }
 
 function createWindow(): void {
+  const { workAreaSize } = screen.getPrimaryDisplay()
+
   mainWindow = new BrowserWindow({
     width: 800,
-    height: 700,
+    height: workAreaSize.height,
     minWidth: 600,
     minHeight: 500,
     title: 'Say It',
@@ -52,7 +54,6 @@ function createWindow(): void {
 
   if (isDev) {
     mainWindow.loadURL('http://localhost:5173')
-    mainWindow.webContents.openDevTools()
   } else {
     mainWindow.loadFile(path.join(__dirname, '..', 'dist', 'index.html'))
   }
