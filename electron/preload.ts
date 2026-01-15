@@ -14,6 +14,10 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
   getVoices: () => ipcRenderer.invoke('get-voices'),
 
+  onSpeechGenerating: (callback: (data: { chunkIndex: number; totalChunks: number }) => void) => {
+    ipcRenderer.on('speech-generating', (_event, data) => callback(data))
+  },
+
   onSpeechProgress: (callback: (data: { chunkIndex: number; totalChunks: number }) => void) => {
     ipcRenderer.on('speech-progress', (_event, data) => callback(data))
   },
@@ -39,6 +43,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
 
   removeAllListeners: () => {
+    ipcRenderer.removeAllListeners('speech-generating')
     ipcRenderer.removeAllListeners('speech-progress')
     ipcRenderer.removeAllListeners('speech-complete')
     ipcRenderer.removeAllListeners('speech-error')

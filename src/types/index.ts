@@ -21,6 +21,7 @@ export type SpeechRequest = z.infer<typeof SpeechRequestSchema>
 export const SpeechStatusSchema = z.enum([
   'idle',
   'preparing',
+  'generating',
   'speaking',
   'paused',
   'error',
@@ -53,6 +54,7 @@ export interface ElectronAPI {
   resume: () => Promise<void>
   checkPiperInstalled: () => Promise<boolean>
   getVoices: () => Promise<Voice[]>
+  onSpeechGenerating: (callback: (data: { chunkIndex: number; totalChunks: number }) => void) => void
   onSpeechProgress: (callback: (data: { chunkIndex: number; totalChunks: number }) => void) => void
   onSpeechComplete: (callback: () => void) => void
   onSpeechError: (callback: (error: string) => void) => void

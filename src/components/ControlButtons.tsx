@@ -20,7 +20,8 @@ export function ControlButtons({
   const isSpeaking = status === 'speaking'
   const isPaused = status === 'paused'
   const isPreparing = status === 'preparing'
-  const isActive = isSpeaking || isPaused || isPreparing
+  const isGenerating = status === 'generating'
+  const isActive = isSpeaking || isPaused || isPreparing || isGenerating
 
   return (
     <div className="flex gap-3">
@@ -41,7 +42,18 @@ export function ControlButtons({
         </button>
       ) : (
         <>
-          {isSpeaking ? (
+          {isGenerating ? (
+            <button
+              disabled
+              className={`
+                flex items-center gap-2 px-6 py-3 rounded-lg
+                bg-yellow-600 text-white font-medium opacity-75
+              `}
+            >
+              <span className="animate-pulse">⏳</span>
+              Generating...
+            </button>
+          ) : isSpeaking ? (
             <button
               onClick={onPause}
               className={`

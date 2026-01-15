@@ -41,12 +41,33 @@ export function StatusBar({
       <div className="flex items-center justify-between text-sm text-gray-400">
         <div className="flex items-center gap-4">
           <span>{formatCharCount(characterCount)} characters</span>
+          {status === 'generating' && (
+            <span className="text-yellow-400">
+              Generating audio {currentChunk + 1} of {totalChunks}...
+            </span>
+          )}
           {totalChunks > 1 && (status === 'speaking' || status === 'paused') && (
             <span>
-              Chunk {currentChunk + 1} of {totalChunks}
+              Playing {currentChunk + 1} of {totalChunks}
             </span>
           )}
         </div>
+
+        {status === 'generating' && (
+          <div className="flex items-center gap-2">
+            <div className="w-32 h-1 bg-[#0f3460] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-yellow-500 transition-all duration-300"
+                style={{
+                  width: `${((currentChunk + 1) / totalChunks) * 100}%`,
+                }}
+              />
+            </div>
+            <span className="text-xs text-yellow-400">
+              {Math.round(((currentChunk + 1) / totalChunks) * 100)}%
+            </span>
+          </div>
+        )}
 
         {totalChunks > 1 && (status === 'speaking' || status === 'paused') && (
           <div className="flex items-center gap-2">

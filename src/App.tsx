@@ -60,6 +60,12 @@ function App() {
 
   // Set up IPC listeners
   useEffect(() => {
+    window.electronAPI.onSpeechGenerating(({ chunkIndex, totalChunks: total }) => {
+      setCurrentChunk(chunkIndex)
+      setTotalChunks(total)
+      setStatus('generating')
+    })
+
     window.electronAPI.onSpeechProgress(({ chunkIndex, totalChunks: total }) => {
       setCurrentChunk(chunkIndex)
       setTotalChunks(total)
@@ -188,13 +194,13 @@ function App() {
             voices={voices}
             selectedVoice={selectedVoice}
             onChange={setSelectedVoice}
-            disabled={status === 'speaking' || status === 'paused'}
+            disabled={status === 'speaking' || status === 'paused' || status === 'generating'}
           />
 
           <SpeedControl
             speed={speed}
             onChange={setSpeed}
-            disabled={status === 'speaking' || status === 'paused'}
+            disabled={status === 'speaking' || status === 'paused' || status === 'generating'}
           />
         </div>
 
